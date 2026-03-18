@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
+@theme {
+  /* ─── Brand Colors (LEGO-inspired) ─────────────────────────── */
+  --color-brand-blue:        #1B5BAE;
+  --color-brand-blue-light:  #2570D4;
+  --color-brand-blue-dark:   #123D7A;
+
+  --color-brand-red:         #C4222A;
+  --color-brand-red-light:   #E03038;
+  --color-brand-red-dark:    #941A20;
+
+  --color-brand-yellow:      #F5C400;
+  --color-brand-yellow-light:#FFD633;
+  --color-brand-yellow-dark: #C49B00;
+
+  --color-brand-black:       #1A1A1A;
+  --color-brand-white:       #FFFFFF;
+  --color-brand-gray:        #F4F4F4;
+  --color-brand-gray-dark:   #E0E0E0;
+
+  /* ─── Typography ────────────────────────────────────────────── */
+  /* Variables are set by next/font in layout.tsx */
+  --font-brand: var(--font-nunito), ui-rounded, sans-serif;
+  --font-body:  var(--font-heebo),  var(--font-nunito), sans-serif;
+
+  /* ─── LEGO 3D Shadow Tokens ──────────────────────────────────── */
+  --shadow-lego:       4px 4px 0px #1A1A1A;
+  --shadow-lego-sm:    2px 2px 0px #1A1A1A;
+  --shadow-lego-hover: 6px 6px 0px #1A1A1A;
+
+  /* ─── Border Radius ─────────────────────────────────────────── */
+  --radius-lego: 0.375rem;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-brand-white);
+  --foreground: var(--color-brand-black);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
 }
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 8px; }
+::-webkit-scrollbar-track  { background: var(--color-brand-gray); }
+::-webkit-scrollbar-thumb  { background: var(--color-brand-blue); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand-blue-dark); }
