@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { Header } from "@/widgets/header";
 import { Footer } from "@/widgets/footer";
 import "../globals.css";
+import { Toaster } from "react-hot-toast";
 
 const nunito = Nunito({
   subsets: ["latin", "cyrillic"],
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col bg-brand-white text-brand-black font-body">
         <NextIntlClientProvider messages={messages}>
+          <Toaster position="top-center" reverseOrder={false} />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
